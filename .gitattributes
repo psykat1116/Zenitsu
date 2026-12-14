@@ -1,0 +1,30 @@
+# How git should treat files in this repo.
+#
+# "text eol=lf"  = text file; always stored and checked out with Linux (LF)
+#                  line endings, even on Windows.
+# "binary"       = never change line endings and never show a text diff.
+
+# Anything not listed below: let git decide if it is text or binary.
+*               text=auto
+
+# Source code
+*.cpp           text eol=lf
+*.h             text eol=lf
+
+# Build files
+CMakeLists.txt  text eol=lf
+Makefile        text eol=lf
+
+# Scripts: Windows line endings would break them ("bash\r: not found").
+*.sh            text eol=lf
+
+# Docs and config
+*.md            text eol=lf
+*.json          text eol=lf
+*.yml           text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# Data files (snapshots and logs)
+*.rdb           binary
+*.aof           binary
